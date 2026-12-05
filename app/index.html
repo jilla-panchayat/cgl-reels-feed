@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="cgl-ver" content="22">
+<meta name="cgl-ver" content="23">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flash Reels</title>
 <style>
@@ -20,6 +20,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .menu h1{font:800 clamp(32px,8.5vw,44px)/1.05 system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 6px}
 .menu p.sub{color:var(--soft);margin:0 0 24px}
 .tiles{display:grid;gap:12px;max-width:560px}
+.rmrow{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--surf)}
+.rmrow p{margin:6px 0 10px;color:var(--soft);font-size:14px}.rmon{display:flex;gap:10px;align-items:center}.rmon input{width:20px;height:20px}
+.rmctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.rmctl input[type=time]{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surf2);color:var(--ink)}
+.rmdays{display:flex;gap:4px}.rmday{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--soft);font:inherit;font-size:12px;cursor:pointer}
+.rmday.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rmwarn{color:var(--qz)}
 .grp{margin:14px 4px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .tile{position:relative;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;padding:18px;color:var(--ink);cursor:pointer;background:var(--surf);font:inherit}
 .tile:active{background:var(--surf2)}
@@ -337,7 +342,20 @@ mark,.q mark,.lbody mark,.a mark,.n mark,.qh mark{color:#fff;background:linear-g
   </div>
   <div class="tiles">
     <button class="tile hot" style="--c:var(--qz)" data-go="quiz"><i>炎</i><b>Daily Quiz</b><span>10 questions each: GK · Maths · Reasoning · English + a daily passage</span><em id="cnt-qz"></em></button>
-    <button class="tile" style="--c:var(--t2)" data-go="t2"><i>二</i><b>Tier 2 Hub</b><span>Maths memory · Formula drill · English · Reasoning · Computer module</span><em id="cnt-t2"></em></button>
+    <button class="tile" style="--c:var(--ssc)" data-go="tier1"><i>一</i><b>SSC CGL Tier 1</b><span>Current affairs · Mistakes · Reels · GK · Maths · Reasoning · English hubs · Speed drills</span><em id="cnt-t1"></em></button>
+    <button class="tile" style="--c:var(--t2)" data-go="tier2"><i>二</i><b>SSC CGL Tier 2</b><span>Tier 2 Hub · General Awareness · Current affairs · Mistakes</span><em id="cnt-t2h"></em></button>
+  </div>
+  <button class="bklink" data-go="remind">🔔 Reminders</button>
+  <button class="bklink" data-go="backup">⇅ Backup &amp; restore progress</button>
+  <button class="bklink" id="updBtn" hidden>↻ Check for updates</button>
+  <p class="appver" id="appVer"></p>
+  <p class="foot">— 続く · to be continued —</p>
+</section>
+<section class="view menu" id="tier1">
+  <div class="backrow"><button class="back" data-go="" aria-label="Back">‹</button></div>
+  <h1>SSC CGL Tier 1</h1>
+  <p class="sub">The full course: every hub, the reels, current affairs and your mistakes.</p>
+  <div class="tiles">
     <button class="tile" style="--c:var(--gk)" data-go="ca"><i>時</i><b>Current Affairs</b><span>10–20 CGL-relevant news items a day, each with a quick question</span><em id="cnt-ca"></em></button>
     <button class="tile" style="--c:var(--gk)" data-go="mis"><i>誤</i><b>My Mistakes</b><span>Every question you got wrong, plus questions you save from a photo</span><em id="cnt-mis"></em></button>
     <button class="tile" style="--c:var(--ssc)" data-go="ssc"><i>試</i><b>CGL Reels</b><span>GK · Maths · Reasoning · English</span><em id="cnt-ssc"></em></button>
@@ -347,10 +365,24 @@ mark,.q mark,.lbody mark,.a mark,.n mark,.qh mark{color:#fff;background:linear-g
     <button class="tile" style="--c:var(--gk)" data-go="en"><i>英</i><b>English Hub</b><span>Synonyms · Antonyms · Idioms · One-word · Spelling · Errors · Voice · Narration</span><em id="cnt-en"></em></button>
     <button class="tile" style="--c:var(--gk)" data-go="drill"><i>速</i><b>Speed Drills</b><span>60-second mental rounds: squares · cubes · fraction ↔ % · successive % · tables</span><em id="cnt-dr"></em></button>
   </div>
-  <button class="bklink" data-go="backup">⇅ Backup &amp; restore progress</button>
-  <button class="bklink" id="updBtn" hidden>↻ Check for updates</button>
-  <p class="appver" id="appVer"></p>
-  <p class="foot">— 続く · to be continued —</p>
+</section>
+<section class="view menu" id="tier2">
+  <div class="backrow"><button class="back" data-go="" aria-label="Back">‹</button></div>
+  <h1>SSC CGL Tier 2</h1>
+  <p class="sub">Maths memory and formulas, Tier 2 English, Reasoning and Computer, plus General Awareness.</p>
+  <div class="tiles">
+    <button class="tile" style="--c:var(--t2)" data-go="t2"><i>二</i><b>Tier 2 Hub</b><span>Maths memory · Formula drill · English · Reasoning · Computer module</span><em id="cnt-t2"></em></button>
+    <button class="tile" style="--c:var(--gk)" data-go="gk"><i>知</i><b>General Awareness</b><span>Same syllabus as Tier 1: the GK Hub with its Tier 2 deep dives and statement questions</span></button>
+    <button class="tile" style="--c:var(--gk)" data-go="ca"><i>時</i><b>Current Affairs</b><span>Daily feed; the last six months matter for Tier 2</span></button>
+    <button class="tile" style="--c:var(--gk)" data-go="mis"><i>誤</i><b>My Mistakes</b><span>Everything you got wrong, from both tiers</span></button>
+    <button class="tile" style="--c:var(--gk)" data-go="drill"><i>速</i><b>Speed Drills</b><span>60-second mental maths rounds</span></button>
+  </div>
+</section>
+<section class="view menu" id="remind">
+  <div class="backrow"><button class="back" data-go="" aria-label="Back">‹</button></div>
+  <h1>Reminders</h1>
+  <p class="sub">Notifications from the app at the times you study. Change a time, switch any off, then save.</p>
+  <div id="rmBody"></div>
 </section>
 <section class="view menu" id="levels">
   <div class="backrow"><button class="back" data-back aria-label="Back">‹</button></div>
@@ -539,7 +571,7 @@ function answer(j){const cur=QZ.cur,i=cur.a.length,it=cur.items[i];if(cur.locked
   $('qzBar').style.width=((i+1)*100/cur.items.length)+'%';paintImg(document.querySelector('#qzMain .qq'),it.im,1);
   if(cur.a.length===cur.items.length)finish();save();}
 function finish(){const cur=QZ.cur,t=dayNum();const score=cur.items.reduce((s,it,i)=>s+(cur.a[i]===it.c?1:0),0);
-  cur.score=score;cur.secs=Math.round((Date.now()-cur.t0)/1000);Q.days[t]=Q.days[t]||{};if(!Q.days[t][QZ.subj])Q.days[t][QZ.subj]=[score,cur.secs];bumpStreak();save();}
+  cur.score=score;cur.secs=Math.round((Date.now()-cur.t0)/1000);Q.days[t]=Q.days[t]||{};if(!Q.days[t][QZ.subj])Q.days[t][QZ.subj]=[score,cur.secs];bumpStreak();save();if(Object.keys(Q.days[t]).length>=4&&window.Android&&Android.quizDone)try{Android.quizDone(ymdLocal())}catch(e){}}
 function showResult(){const cur=QZ.cur,score=cur.score??cur.items.reduce((s,it,i)=>s+(cur.a[i]===it.c?1:0),0);$('qzPos').textContent='Done';$('qzBar').style.width='100%';
   const wrong=cur.items.map((it,i)=>[it,cur.a[i]]).filter(([it,a])=>a!==it.c);const m=Math.floor((cur.secs||0)/60),s=(cur.secs||0)%60;
   $('qzMain').innerHTML=`<div class="res"><div class="big">${score}<small>/${cur.items.length}</small></div><p>${score/cur.items.length>=.9?'Excellent!':score/cur.items.length>=.7?'Good work.':score/cur.items.length>=.5?'Decent. Review the misses below.':'Tough one. These will come back soon.'} · ${m}m ${s}s</p>
@@ -554,15 +586,21 @@ function homeCounts(){caCount();misCount();drCount();$('cnt-ssc').textContent=DA
   $('cnt-t2').textContent=DATA.t2.length+' chapters · '+qcount(DATA.t2)+' questions';
   $('cnt-rs').textContent=DATA.rs.length+' chapters · '+qcount(DATA.rs)+' questions';
   $('cnt-en').textContent=DATA.en.length+' question types · '+qcount(DATA.en)+' questions';
+  $('cnt-t1').textContent='4 hubs · '+(qcount(DATA.gk)+qcount(DATA.en)+qcount(DATA.rs)+qcount(DATA.mh))+' hub questions';
+  $('cnt-t2h').textContent=DATA.t2.length+' chapters · '+qcount(DATA.t2)+' questions';
   const sn=streakNow(),dn=Object.keys(Q.days[dayNum()]||{}).length;$('cnt-qz').textContent=`炎 ${sn.n}-day streak · today ${dn}/4 done`;}
 function show(id){document.body.style.setProperty('--c',`var(--${area||'ssc'})`);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));}
 const findLv=(a,k)=>DATA[a].find(l=>l.k===k);
+let lastMenu='tier1';
+function setBack(id){const b=document.querySelector('#'+id+' .back');if(b)b.dataset.go=lastMenu;}
 const lvIcon=(a,k)=>HUBA[a]?(GKI[k]||k[0]):k==='Start'?'あ':k;
 const lvName=(a,L)=>HUBA[a]?L.name:(L.k==='Start'?'Start from zero':INFO[a].title+' '+L.k)+' · '+L.name;
 function route(){const h=(location.hash||'').slice(1);
   if(!h){area='ssc';homeCounts();show('home');return;}
-  if(h==='mis'){area='qz';misView();show('mis');return;}
-  if(h==='drill'){area='qz';drillHome();show('drill');return;}
+  if(h==='tier1'||h==='tier2'){lastMenu=h;area=h==='tier2'?'t2':'ssc';homeCounts();show(h);window.scrollTo(0,0);return;}
+  if(h==='remind'){area='qz';rmView();show('remind');return;}
+  if(h==='mis'){area='qz';misView();setBack('mis');show('mis');return;}
+  if(h==='drill'){area='qz';drillHome();setBack('drill');show('drill');return;}
   if(h==='backup'){area='qz';$('bkMsg').textContent='';$('bkBody').innerHTML='';show('backup');return;}
   if(h==='ca'||h.startsWith('ca/')){area='qz';caDay=h.length>3?h.slice(3):null;caView();show('ca');window.scrollTo(0,0);return;}
   if(h==='quiz'){area='qz';quizHome();show('quiz');return;}
@@ -687,7 +725,7 @@ const caDM=d=>{try{const t=new Date(d+'T00:00:00');return [t.getDate(),t.toLocal
 function caStat(D){const done=D.items.filter((_,i)=>(D.d+'|'+i) in st.cad).length,right=D.items.filter((_,i)=>st.cad[D.d+'|'+i]===1).length;return {done,right,n:D.items.length};}
 function caView(){st.cad=st.cad||{};const back=document.querySelector('#ca .back');
   const tot=CA.days.reduce((s,D)=>s+D.items.length,0),ix=caDay?CA.days.findIndex(D=>D.d===caDay):-1;
-  if(ix<0){caDay=null;back.dataset.go='';
+  if(ix<0){caDay=null;back.dataset.go=lastMenu;
     $('caSub').textContent=CA.days.length?`${tot} items over ${CA.days.length} days. Tap a date to open it. These also show up in your GK daily quiz.`:'No current affairs yet. They arrive each morning.';
     let mon='';
     $('caBody').innerHTML='<div class="cadates">'+CA.days.map((D,k)=>{const {done,right,n}=caStat(D),[dd,mm]=caDM(D.d),m=caDate(D.d).replace(/^\d+\s*/,'');
@@ -825,6 +863,30 @@ $('drBody').addEventListener('click',e=>{const s=e.target.closest('[data-dr]');i
   if(ok)DR.ok++;else DR.bad++;b.classList.add(ok?'right':'wrong');if(!ok)$('drBody').querySelectorAll('.drop').forEach(x=>{if(DR.o[+x.dataset.i]===String(DR.it.a))x.classList.add('right');});
   setTimeout(()=>{if(DR&&DR.left>0){DR.lock=0;drNext();}},ok?120:600);});
 window.addEventListener('hashchange',()=>{if(location.hash!=='#drill'&&DR&&DR.tm){clearInterval(DR.tm);DR=null;}});
+
+/* ---------- reminders (Android app 2.1+) ---------- */
+const ymdLocal=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const RM_DEF=[
+ {id:1,on:true,h:9,m:20,days:[1,2,3,4,5],title:'Maths memory at your desk',text:'10 minutes of tables, squares and formulas before work starts.',go:'t2-Mem'},
+ {id:2,on:true,h:19,m:40,days:[1,2,3,4,5,6],title:'Maths block in 5 minutes',text:'7:45–9:45 pm: re-solve yesterday\'s mistakes, then this week\'s chapter.',go:''},
+ {id:3,on:true,h:22,m:0,days:[0,1,2,3,4,5,6],title:'Daily Quiz',text:'Four short sections and today\'s current affairs. Keep the streak alive.',go:'quiz',skipQuiz:true},
+ {id:4,on:true,h:10,m:0,days:[0],title:'Sunday plan',text:'Full Tier 2 mock (from 20 Dec), then analyse it and re-solve the maths.',go:''}];
+const rmNative=()=>!!(window.Android&&Android.setReminders);
+function rmLoad(){try{const r=JSON.parse(localStorage.getItem('rem')||'null');if(Array.isArray(r)&&r.length)return r;}catch(e){}return JSON.parse(JSON.stringify(RM_DEF));}
+function rmPush(R){try{localStorage.setItem('rem',JSON.stringify(R));}catch(e){}if(rmNative()){try{Android.setReminders(JSON.stringify(R));Android.askNotify();}catch(e){}}}
+const p2=n=>String(n).padStart(2,'0');
+function rmView(){const R=rmLoad(),nat=rmNative();
+  $('rmBody').innerHTML=(nat?'':'<p class="rmwarn">Reminders work in the Android app, version 2.1 or later. Install the new APK, then set them here.</p>')+
+   R.map((r,i)=>`<div class="rmrow" data-i="${i}"><label class="rmon"><input type="checkbox"${r.on?' checked':''}><b>${esc(r.title)}</b></label><p>${esc(r.text)}</p>
+   <div class="rmctl"><input type="time" value="${p2(r.h)}:${p2(r.m)}"><span class="rmdays">${'SMTWTFS'.split('').map((d,k)=>`<button class="rmday${r.days.includes(k)?' on':''}" data-k="${k}" aria-label="day ${k}">${d}</button>`).join('')}</span></div></div>`).join('')+
+   `<div class="mtools"><button class="mbtn" id="rmSave"${nat?'':' disabled'}>Save reminders</button><button class="mbtn" id="rmTest"${nat?'':' disabled'}>Send a test</button></div><p class="sub" id="rmMsg"></p>`;}
+document.addEventListener('click',e=>{const d=e.target.closest('.rmday');if(d){d.classList.toggle('on');return;}
+  if(e.target.id==='rmSave'){const R=rmLoad();document.querySelectorAll('.rmrow').forEach(row=>{const r=R[+row.dataset.i],t=row.querySelector('input[type=time]').value.split(':');
+      r.on=row.querySelector('input[type=checkbox]').checked;if(t.length===2){r.h=+t[0];r.m=+t[1];}r.days=[...row.querySelectorAll('.rmday.on')].map(b=>+b.dataset.k);if(!r.days.length)r.on=false;});
+    rmPush(R);$('rmMsg').textContent='Saved.';}
+  if(e.target.id==='rmTest'&&rmNative()){try{Android.testNotify();$('rmMsg').textContent='Test sent. Check your notification shade.';}catch(err){}}});
+window.onNotifyPerm=g=>{const m=$('rmMsg');if(m)m.textContent=g==='1'?'Saved. Reminders are on.':'Saved, but Android is blocking notifications. Allow them in Settings → Apps → CGL Reels → Notifications.';};
+if(rmNative()&&!localStorage.getItem('rem'))rmPush(rmLoad());   // first run of app 2.1: switch the default reminders on
 window.addEventListener('hashchange',route);route();
 }
 
